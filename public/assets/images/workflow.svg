@@ -1,0 +1,20 @@
+<svg width="900" height="640" viewBox="0 0 900 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="640" rx="24" fill="#F3F7FF"/>
+  <rect x="80" y="80" width="300" height="120" rx="18" fill="#1F4FFF"/>
+  <text x="110" y="147" fill="white" font-size="28" font-family="Arial">1. Input Job Text/File</text>
+  <rect x="520" y="80" width="300" height="120" rx="18" fill="#4C7BFF"/>
+  <text x="548" y="147" fill="white" font-size="26" font-family="Arial">2. Analyze Rules</text>
+  <rect x="80" y="300" width="300" height="120" rx="18" fill="#7AA0FF"/>
+  <text x="103" y="367" fill="white" font-size="26" font-family="Arial">3. Generate Score</text>
+  <rect x="520" y="300" width="300" height="120" rx="18" fill="#183B9D"/>
+  <text x="553" y="367" fill="white" font-size="26" font-family="Arial">4. Save & Report</text>
+  <path d="M390 140H510" stroke="#1F4FFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M510 140L495 127" stroke="#1F4FFF" stroke-width="8"/>
+  <path d="M510 140L495 153" stroke="#1F4FFF" stroke-width="8"/>
+  <path d="M670 210V290" stroke="#1F4FFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M670 290L657 275" stroke="#1F4FFF" stroke-width="8"/>
+  <path d="M670 290L683 275" stroke="#1F4FFF" stroke-width="8"/>
+  <path d="M510 360H390" stroke="#1F4FFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M390 360L405 347" stroke="#1F4FFF" stroke-width="8"/>
+  <path d="M390 360L405 373" stroke="#1F4FFF" stroke-width="8"/>
+</svg>
