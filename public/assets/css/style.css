@@ -1,0 +1,119 @@
+:root {
+    --bg-dark: #0b1220;
+    --bg-gradient: radial-gradient(circle at top right, #1f4fff 0%, #0b1220 42%, #090f1f 100%);
+    --text-muted: #a2adc2;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Roboto, sans-serif;
+    color: #0d1b2a;
+}
+
+.app-nav {
+    background: rgba(8, 14, 28, 0.86);
+    backdrop-filter: blur(8px);
+}
+
+.hero-section {
+    background: var(--bg-gradient);
+    color: #fff;
+}
+
+.badge-soft {
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    padding: .6rem .9rem;
+}
+
+.glass-card {
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card {
+    background: #fff;
+    border-radius: 1rem;
+    border: 1px solid #e5e8f0;
+    padding: 1.25rem;
+    box-shadow: 0 8px 24px rgba(22, 34, 51, 0.05);
+}
+
+.feature-card p {
+    color: #60708a;
+    margin-bottom: 0;
+}
+
+.step-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.step-item span {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: #1f4fff;
+    flex-shrink: 0;
+    font-weight: 700;
+}
+
+.step-item p {
+    margin: .2rem 0 0;
+    color: #46556f;
+}
+
+.price-card {
+    background: #fff;
+    border: 1px solid #e5e8f0;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    position: relative;
+}
+
+.price-card ul {
+    list-style: none;
+    padding-left: 0;
+    color: #52627b;
+}
+
+.price-card ul li {
+    margin-bottom: .5rem;
+}
+
+.price-card.featured {
+    border-color: #1f4fff;
+    box-shadow: 0 14px 30px rgba(31, 79, 255, 0.15);
+}
+
+.pill {
+    background: #1f4fff;
+    color: #fff;
+    font-size: .75rem;
+    border-radius: 999px;
+    padding: .2rem .65rem;
+    position: absolute;
+    top: -10px;
+    right: 16px;
+}
+
+.cta-card {
+    background: #fff;
+    border-radius: 1.25rem;
+    border: 1px solid #e5e8f0;
+    box-shadow: 0 10px 30px rgba(18, 29, 52, 0.07);
+}
+
+@media (max-width: 767px) {
+    .hero-section .display-5 {
+        font-size: 2rem;
+    }
+}

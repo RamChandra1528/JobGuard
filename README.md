@@ -1,87 +1,45 @@
-# Smart Job Scam Detection System (JobGuard)
+# JobGuard — Smart Job Scam Detection System
 
-Step 1 implementation for a production-oriented PHP + MySQL application.
+This repository now includes:
 
-## 1) Project Setup (XAMPP)
+1. **A polished landing website clone-style implementation** in `public/` (Bootstrap + custom CSS/JS + local SVG assets).
+2. **Step 1 backend architecture setup** (folders + DB schema + config baseline for PHP/MySQL).
 
-1. Put this project inside your XAMPP web root:
-   - Windows: `C:\xampp\htdocs\JobGuard`
-   - Linux/macOS: `/opt/lampp/htdocs/JobGuard` (or your configured doc root)
-2. Start **Apache** and **MySQL** from XAMPP Control Panel.
-3. Create database schema:
-   - Open phpMyAdmin (`http://localhost/phpmyadmin`)
-   - Import `database/schema.sql`
-4. Copy config:
-   - `config/config.example.php` → `config/config.php`
-   - Update DB credentials if needed.
+## Run locally (XAMPP)
 
----
+1. Place project under `htdocs/JobGuard`.
+2. Start Apache + MySQL.
+3. Open:
+   - `http://localhost/JobGuard/public/` for the landing page.
 
-## 2) Folder Structure
+## Backend setup (step 1)
+
+1. Import `database/schema.sql` using phpMyAdmin.
+2. Copy `config/config.example.php` to `config/config.php`.
+3. Update DB credentials based on local environment.
+
+## Project structure
 
 ```txt
 JobGuard/
-├── admin/              # Admin-only screens (keyword management, reports, analytics)
-├── api/                # Future REST endpoints (AI integration, external clients)
-├── auth/               # Register/login/logout handlers and auth views
-├── config/             # Environment config files
-├── dashboard/          # User dashboard and job scan workflows
-├── database/           # SQL schema, seed data, future migrations
-├── docs/               # Design docs, architecture notes
-├── includes/           # Shared classes/helpers (DB, auth guard, validators)
-├── public/             # Web entry point (index.php, static assets)
-└── uploads/            # User uploaded files (TXT/PDF), secured and validated
+├── admin/
+├── api/
+├── auth/
+├── config/
+├── dashboard/
+├── database/
+├── docs/
+├── includes/
+├── public/
+│   ├── index.php
+│   └── assets/
+│       ├── css/style.css
+│       ├── js/main.js
+│       └── images/*.svg
+└── uploads/
 ```
 
-### Why this structure?
+## Notes
 
-- Keeps business modules separated (auth vs dashboard vs admin).
-- Keeps reusable code in `includes/`.
-- Supports a future API without breaking web modules.
-- Works with plain PHP now, but can evolve into MVC later.
-
----
-
-## 3) Database Schema (Normalized)
-
-Implemented in `database/schema.sql`:
-
-- `users` → all users + role-based access (`user`, `admin`)
-- `scam_keywords` → dynamic, weighted rules for scam detection
-- `job_reports` → each scan result, risk score, reasons, and matching metadata
-- `report_feedback` → user-confirmed scam/safe feedback queue
-- `api_keys` → optional future API integration and secure key lifecycle
-
-### Core relationships
-
-- `users (1) -> (many) job_reports`
-- `users (1) -> (many) scam_keywords` (created-by admin)
-- `job_reports (1) -> (many) report_feedback`
-- `users (1) -> (many) report_feedback`
-- `users (1) -> (many) api_keys`
-
-### Indexing highlights
-
-- Fast auth lookup: unique index on `users.email`
-- Fast dashboard filtering: indexes on `job_reports.risk_level`, `created_at`
-- Fast admin moderation: indexes on `report_feedback.created_at`
-- Fast active rule fetch: index on `scam_keywords.is_active`
-
----
-
-## 4) Security baseline (implemented in setup)
-
-- Password storage uses bcrypt (`password_hash` field + algorithm config)
-- PDO with prepared statements (`includes/Database.php`)
-- UTF8MB4 enabled for safe text handling
-- Upload extension + size limits predefined in config
-
----
-
-## 5) Step 2 (next)
-
-Next step will build:
-1. Registration/Login/Logout module
-2. Session hardening + CSRF token helper
-3. Route guards for user/admin areas
-
+- The landing UI is fully responsive and uses local image assets in SVG format.
+- The codebase is organized so you can continue with auth + detection engine modules next.
